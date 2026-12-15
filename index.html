@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotésport prêt de matériel</title>
+<meta name="claude:search" content="Site du kotésport pour emprunter du matériel de sport : accueil, présentation du kot, catalogue avec les disponibilités des 14 prochains jours et formulaire de réservation avec date, heure, durée et caution. Style rouge vif avec une piste d'athlétisme illustrée et des ballons dessinés. Système de prêt ou de location gratuite de matériel, façon bibliothèque d'objets.">
+<meta name="description" content="Le matériel de sport du kotésport, prêté gratuitement contre une caution. Regarde ce qui est libre et réserve en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Dessins du matériel (réutilisés dans tout le site) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <clipPath id="c-ball"><circle cx="60" cy="56" r="40"/></clipPath>
+  <clipPath id="c-face"><circle cx="50" cy="48" r="30"/></clipPath>
+  <clipPath id="c-target"><circle cx="58" cy="50" r="40"/></clipPath>
+  <symbol id="i-foot" viewBox="0 0 120 120">
+   <ellipse cx="68" cy="106" rx="34" ry="6" fill="#000" opacity=".16"/>
+   <circle cx="60" cy="56" r="40" fill="#fff"/>
+   <g clip-path="url(#c-ball)">
+    <g fill="#1d1112"><polygon points="60,41 74.3,51.4 68.8,68.1 51.2,68.1 45.7,51.4"/><polygon points="60,29 46.7,19.3 51.8,3.7 68.2,3.7 73.3,19.3"/><polygon points="85.7,47.7 90.8,32 107.2,32 112.3,47.7 99,57.3"/><polygon points="75.9,77.8 92.3,77.8 97.4,93.5 84.1,103.2 70.8,93.5"/><polygon points="44.1,77.8 49.2,93.5 35.9,103.2 22.6,93.5 27.7,77.8"/><polygon points="34.3,47.7 21,57.3 7.7,47.7 12.8,32 29.2,32"/></g>
+    <path d="M60 41L60 29M78.2 30.9L84.7 22M74.3 51.4L85.7 47.7M89.5 65.6L99.9 69M68.8 68.1L75.9 77.8M60 87L60 98M51.2 68.1L44.1 77.8M30.5 65.6L20.1 69M45.7 51.4L34.3 47.7M41.8 30.9L35.3 22" stroke="#1d1112" stroke-width="2.2"/>
+    <path d="M88.3 27.7A40 40 0 0 1 31.7 84.3A47 47 0 0 0 88.3 27.7Z" fill="#000" opacity=".12"/>
+   </g>
+   <circle cx="60" cy="56" r="40" fill="none" stroke="#1d1112" stroke-width="3"/>
+  </symbol>
+  <symbol id="i-volley" viewBox="0 0 120 120">
+   <ellipse cx="68" cy="106" rx="34" ry="6" fill="#000" opacity=".16"/>
+   <circle cx="60" cy="56" r="40" fill="#fff"/>
+   <g clip-path="url(#c-ball)">
+    <path d="M60 56Q54 36 14 16L14 -10L130 -10L130 48L112 48Q80 62 60 56Z" fill="#ffcf33"/>
+    <path d="M60 56Q66 80 50 108L50 130L-10 130L-10 16L14 16Q54 36 60 56Z" fill="#2563c9"/>
+    <path d="M60 56Q54 36 14 16M60 56Q80 62 112 48M60 56Q66 80 50 108" stroke="#1d1112" stroke-width="2.6" fill="none"/>
+    <path d="M73 49Q67 27 36 4M50 64Q55 86 36 112M69 67Q90 74 116 63" stroke="#1d1112" stroke-width="2" fill="none" opacity=".6"/>
+    <path d="M88.3 27.7A40 40 0 0 1 31.7 84.3A47 47 0 0 0 88.3 27.7Z" fill="#000" opacity=".13"/>
+   </g>
+   <circle cx="60" cy="56" r="40" fill="none" stroke="#1d1112" stroke-width="3"/>
+  </symbol>
+  <symbol id="i-basket" viewBox="0 0 120 120">
+   <ellipse cx="68" cy="106" rx="34" ry="6" fill="#000" opacity=".16"/>
+   <circle cx="60" cy="56" r="40" fill="#f07c1f"/>
+   <g clip-path="url(#c-ball)">
+    <path d="M60 16V96M20 56H100M32 25Q50 56 32 87M88 25Q70 56 88 87" stroke="#1d1112" stroke-width="2.6" fill="none"/>
+    <path d="M88.3 27.7A40 40 0 0 1 31.7 84.3A47 47 0 0 0 88.3 27.7Z" fill="#000" opacity=".14"/>
+   </g>
+   <circle cx="60" cy="56" r="40" fill="none" stroke="#1d1112" stroke-width="3"/>
+  </symbol>
+  <symbol id="i-filet" viewBox="0 0 120 120">
+   <ellipse cx="18" cy="106" rx="11" ry="3" fill="#000" opacity=".16"/>
+   <ellipse cx="104" cy="106" rx="11" ry="3" fill="#000" opacity=".16"/>
+   <path d="M20 38H100M20 46H100M20 54H100M28 34V62M36 34V62M44 34V62M52 34V62M60 34V62M68 34V62M76 34V62M84 34V62M92 34V62" stroke="#1d1112" stroke-width="1.6" opacity=".55"/>
+   <path d="M20 62H100" stroke="#1d1112" stroke-width="2.4"/>
+   <rect x="20" y="29" width="80" height="6" fill="#fff" stroke="#1d1112" stroke-width="2"/>
+   <rect x="13" y="24" width="7" height="82" rx="3" fill="#1d1112"/>
+   <rect x="100" y="24" width="7" height="82" rx="3" fill="#1d1112"/>
+   <circle cx="70" cy="13" r="9" fill="#ffcf33" stroke="#1d1112" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-pingpong" viewBox="0 0 120 120">
+   <ellipse cx="64" cy="108" rx="38" ry="6" fill="#000" opacity=".16"/>
+   <ellipse cx="102" cy="108" rx="8" ry="2.4" fill="#000" opacity=".14"/>
+   <g transform="rotate(-45 50 48)">
+    <rect x="43" y="74" width="14" height="38" rx="6" fill="#c98a4b" stroke="#1d1112" stroke-width="2"/>
+    <rect x="44" y="76" width="12" height="9" fill="#a86d34"/>
+   </g>
+   <circle cx="50" cy="48" r="34" fill="#d9a066" stroke="#1d1112" stroke-width="2.4"/>
+   <circle cx="50" cy="48" r="30" fill="#1d1112"/>
+   <g clip-path="url(#c-face)">
+    <path d="M28 26A30 30 0 0 1 72 26" stroke="#fff" stroke-width="3" fill="none" opacity=".18"/>
+   </g>
+   <circle cx="98" cy="40" r="9" fill="#fff" stroke="#1d1112" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-arc" viewBox="0 0 120 120">
+   <ellipse cx="64" cy="112" rx="38" ry="5" fill="#000" opacity=".16"/>
+   <path d="M42 80L28 112M74 80L88 112" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>
+   <circle cx="58" cy="50" r="40" fill="#fff"/>
+   <circle cx="58" cy="50" r="32" fill="#1d1112"/>
+   <circle cx="58" cy="50" r="24" fill="#2563c9"/>
+   <circle cx="58" cy="50" r="16" fill="#ef3a40"/>
+   <circle cx="58" cy="50" r="8" fill="#ffcf33"/>
+   <g clip-path="url(#c-target)"><path d="M86.3 21.7A40 40 0 0 1 29.7 78.3A47 47 0 0 0 86.3 21.7Z" fill="#000" opacity=".12"/></g>
+   <circle cx="58" cy="50" r="40" fill="none" stroke="#1d1112" stroke-width="3"/>
+   <path d="M63 45L101 13" stroke="#3a2a20" stroke-width="3.2" stroke-linecap="round"/>
+   <polygon points="96,17 100,4 107,10" fill="#ffcf33" stroke="#1d1112" stroke-width="1.5"/>
+   <polygon points="96,17 109,13 103,20" fill="#fff" stroke="#1d1112" stroke-width="1.5"/>
+   <circle cx="63" cy="45" r="2.6" fill="#1d1112"/>
+  </symbol>
+  <symbol id="i-frisbee" viewBox="0 0 120 120">
+   <ellipse cx="66" cy="98" rx="40" ry="6" fill="#000" opacity=".16"/>
+   <ellipse cx="60" cy="64" rx="46" ry="17" fill="#e0a800" stroke="#1d1112" stroke-width="2.4"/>
+   <ellipse cx="60" cy="59" rx="43" ry="13" fill="#ffcf33"/>
+   <ellipse cx="60" cy="59" rx="25" ry="7" fill="none" stroke="#e0a800" stroke-width="2.4"/>
+  </symbol>
+  <symbol id="i-badminton" viewBox="0 0 120 120">
+   <ellipse cx="66" cy="110" rx="22" ry="4" fill="#000" opacity=".16"/>
+   <path d="M46 78L28 18H92L74 78Z" fill="#fff" stroke="#1d1112" stroke-width="2.4" stroke-linejoin="round"/>
+   <path d="M52 78L40 18M60 78V18M68 78L80 18M37.6 50H82.4" stroke="#1d1112" stroke-width="1.6" opacity=".55"/>
+   <path d="M44 84H76A16 16 0 0 1 44 84Z" fill="#fff" stroke="#1d1112" stroke-width="2.4"/>
+   <rect x="44" y="77" width="32" height="8" fill="#ef3a40" stroke="#1d1112" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-autre" viewBox="0 0 120 120">
+   <ellipse cx="66" cy="104" rx="44" ry="5" fill="#000" opacity=".16"/>
+   <path d="M42 46V38a9 9 0 0 1 9-9h18a9 9 0 0 1 9 9v8" stroke="#1d1112" stroke-width="6" fill="none"/>
+   <rect x="14" y="46" width="92" height="52" rx="16" fill="#ef3a40" stroke="#1d1112" stroke-width="2.4"/>
+   <rect x="14" y="64" width="92" height="7" fill="#fff"/>
+   <path d="M30 54H90" stroke="#1d1112" stroke-width="2" stroke-dasharray="3 3" opacity=".5"/>
+  </symbol>
+ </defs>
+</svg>
+
+<header class="nav">
+ <a class="logo" href="#accueil" aria-label="kotésport, accueil"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-volley"/></svg>kotésport</a>
+ <nav class="links" aria-label="Menu">
+  <a href="#accueil">Accueil</a>
+  <a href="#presentation">Le kot</a>
+  <a href="#catalogue">Catalogue</a>
+  <a href="#reserver" class="cta">Réserver</a>
+ </nav>
+</header>
+
+<main>
+
+<section id="accueil" class="band hero">
+ <div class="wrap">
+  <div class="intro">
+   <h1>Le matériel de sport du kot, prêté gratuitement</h1>
+   <p class="lead">Ballons, filet de volley, ping-pong, tir à l'arc… Regarde ce qui est libre, réserve en deux minutes et viens le chercher au kot avec une caution.</p>
+   <div class="cta-row">
+    <a class="btn y" href="#reserver">Réserver du matériel</a>
+    <a class="btn ghost" href="#catalogue">Voir le catalogue</a>
+   </div>
+   <ul class="stats">
+    <li><b id="st-types">–</b><span>types de matériel</span></li>
+    <li><b id="st-libres">–</b><span>pièces libres aujourd'hui</span></li>
+    <li><b>0 €</b><span>de location</span></li>
+   </ul>
+  </div>
+  <div class="art">
+   <svg viewBox="0 0 600 520" role="img" aria-label="Piste d'athlétisme rouge avec un ballon de foot, un ballon de volley, une raquette de ping-pong, une cible de tir à l'arc et un volant de badminton">
+    <path d="M170 560A470 470 0 0 1 640 90L640 330A230 230 0 0 0 410 560Z" fill="var(--r2)"/>
+    <path d="M410 560A230 230 0 0 1 640 330L640 560Z" fill="#fff" opacity=".07"/>
+    <g fill="none" stroke="#fff" stroke-width="3" opacity=".85">
+     <path d="M410 560A230 230 0 0 1 640 330"/><path d="M362 560A278 278 0 0 1 640 282"/><path d="M314 560A326 326 0 0 1 640 234"/>
+     <path d="M266 560A374 374 0 0 1 640 186"/><path d="M218 560A422 422 0 0 1 640 138"/><path d="M170 560A470 470 0 0 1 640 90"/>
+    </g>
+    <g fill="#fff" opacity=".8" font-family="Archivo, sans-serif" font-weight="800" font-size="26" text-anchor="middle">
+     <text x="386" y="508">1</text><text x="338" y="508">2</text><text x="290" y="508">3</text><text x="242" y="508">4</text><text x="194" y="508">5</text>
+    </g>
+    <g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M150 96L188 112M140 124L172 136M160 70L190 86"/></g>
+    <use href="#i-badminton" x="40" y="10" width="120" height="120" transform="rotate(-38 100 70)"/>
+    <use href="#i-arc" x="380" y="40" width="200" height="200"/>
+    <use href="#i-volley" x="268" y="208" width="150" height="150"/>
+    <use href="#i-pingpong" x="390" y="300" width="190" height="190"/>
+    <use href="#i-foot" x="110" y="300" width="200" height="200"/>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section id="presentation" class="band">
+ <div class="wrap">
+  <div class="pres">
+   <div>
+    <h2>Un kot qui partage son matériel de sport</h2>
+    <p>Le kotésport est un kot-à-projet autour du sport. On organise des activités, des tournois et des sorties, et on met notre matériel à disposition de tout le monde : pas besoin d'acheter un filet ou des raquettes pour une après-midi entre amis.</p>
+    <p>Le prêt est gratuit. On te demande seulement une caution au moment du retrait, rendue quand le matériel revient en bon état.</p>
+    <p class="note demo-only">Texte et infos pratiques d'exemple : à remplacer dans index.html et config.js.</p>
+   </div>
+   <dl class="facts">
+    <div><dt>Le prêt</dt><dd>Gratuit</dd></div>
+    <div><dt>La caution</dt><dd>Rendue au retour</dd></div>
+    <div><dt>Durée maximum</dt><dd id="dmax">1 semaine</dd></div>
+   </dl>
+  </div>
+
+  <h3 class="sub">Comment ça marche</h3>
+  <ol class="steps">
+   <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></i><div><strong>Choisis</strong><span>Parcours le catalogue et regarde ce qui est libre aux dates qui t'arrangent.</span></div></li>
+   <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><div><strong>Réserve</strong><span>Indique quand tu passes et pour combien de temps. Rien à payer en ligne.</span></div></li>
+   <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></i><div><strong>Récupère</strong><span>Viens au kot à l'heure choisie avec ta caution et ton code de réservation.</span></div></li>
+   <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-4"/></svg></i><div><strong>Rends</strong><span>Ramène le matériel à temps et en bon état : on te rend ta caution.</span></div></li>
+  </ol>
+
+  <div class="infos">
+   <div><span>Où retirer le matériel</span><strong id="i-lieu"></strong></div>
+   <div><span>Quand</span><strong id="i-horaires"></strong></div>
+   <div><span>Contact</span><strong><a id="i-mail" href="#"></a></strong></div>
+  </div>
+ </div>
+</section>
+
+<section id="catalogue" class="band cat-band">
+ <div class="wrap">
+  <div class="cat-head">
+   <div>
+    <h2>Catalogue</h2>
+    <p>Chaque case est un des 14 prochains jours : rouge plein, tout est pris ; rose, il en reste un peu.</p>
+   </div>
+   <div class="tools">
+    <label for="q" class="sr">Rechercher du matériel</label>
+    <input type="search" id="q" placeholder="Rechercher : ballon, filet…" autocomplete="off">
+   </div>
+  </div>
+  <p class="banner demo-only">Mode démo : catalogue et réservations d'exemple. Les réservations restent dans ton navigateur tant que le Google Sheet n'est pas relié.</p>
+  <div class="chips-f" id="chips" role="group" aria-label="Catégories"></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+ </div>
+</section>
+
+<section id="reserver" class="band res">
+ <div class="wrap">
+  <h2>Réserver du matériel</h2>
+  <p class="lead">Choisis ton matériel, quand tu passes le chercher et pour combien de temps. Le prêt est gratuit : tu laisses juste une caution au retrait.</p>
+
+  <form id="f" novalidate>
+   <div>
+    <fieldset>
+     <legend>Ton matériel</legend>
+     <div id="sel"></div>
+     <label for="f-add">Ajouter du matériel</label>
+     <select id="f-add"></select>
+    </fieldset>
+    <fieldset>
+     <legend>Quand ?</legend>
+     <div class="row2">
+      <div><label for="f-date">Jour du retrait</label><input type="date" id="f-date" required></div>
+      <div><label for="f-heure">Heure</label><select id="f-heure"></select></div>
+     </div>
+     <span class="lab" id="dur-l">Durée du prêt</span>
+     <div class="chips" id="f-duree" role="radiogroup" aria-labelledby="dur-l"></div>
+     <p id="f-retour" class="retour"></p>
+    </fieldset>
+   </div>
+   <div>
+    <fieldset>
+     <legend>Qui réserve ?</legend>
+     <label for="f-nom">Nom et prénom</label>
+     <input id="f-nom" autocomplete="name" required>
+     <div class="row2 even">
+      <div><label for="f-email">E-mail</label><input id="f-email" type="email" autocomplete="email" required></div>
+      <div><label for="f-gsm">GSM</label><input id="f-gsm" type="tel" autocomplete="tel" required></div>
+     </div>
+     <label for="f-msg">Pour quelle activité ? <em>(facultatif)</em></label>
+     <textarea id="f-msg" rows="2" maxlength="500"></textarea>
+    </fieldset>
+    <div class="caution" id="f-caution"></div>
+    <label class="check"><input type="checkbox" id="f-ok"> <span>Je m'engage à rendre le matériel à temps et en bon état.</span></label>
+    <p id="f-err" class="err" role="alert"></p>
+    <button type="submit" id="f-go" class="btn big">Envoyer ma réservation</button>
+   </div>
+  </form>
+
+  <div id="done" tabindex="-1" hidden></div>
+ </div>
+</section>
+
+</main>
+
+<footer class="band foot">
+ <div class="wrap">
+  <div>
+   <p class="logo-f">kotésport</p>
+   <p>Prêt de matériel de sport, gratuit avec caution.</p>
+  </div>
+  <nav aria-label="Pied de page">
+   <a href="#presentation">Le kot</a>
+   <a href="#catalogue">Catalogue</a>
+   <a href="#reserver">Réserver</a>
+  </nav>
+  <p id="f-contact"></p>
+ </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
