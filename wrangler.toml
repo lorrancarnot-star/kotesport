@@ -1,0 +1,10 @@
+# Réglages Cloudflare Pages du site du kotésport
+name = "kotesport"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+# Base de données des réservations et du catalogue
+[[d1_databases]]
+binding = "DB"
+database_name = "kotesport"
+database_id = "00000000-0000-0000-0000-000000000000"

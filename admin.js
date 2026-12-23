@@ -1,4 +1,4 @@
-// Espace kot : réservations et catalogue, via /api/admin (mot de passe ADMIN_PASSWORD dans Netlify)
+// Espace kot : réservations et catalogue, via /api/admin (mot de passe ADMIN_PASSWORD dans Cloudflare)
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,10 +20,11 @@ function msg(t, ok = true) {
 }
 
 async function api(body) {
-  const rep = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-password': mdp }, body: JSON.stringify(body) });
+  const utilise = mdp;
+  const rep = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-password': utilise }, body: JSON.stringify(body) });
   if (rep.status === 429) return { ok: false, error: 'limite' };
   const j = await rep.json().catch(() => ({ ok: false, error: 'serveur' }));
-  if (rep.status === 401) { deconnecter(); $('#login-msg').textContent = 'Mot de passe incorrect.'; }
+  if (rep.status === 401 && utilise === mdp) { deconnecter(); $('#login-msg').textContent = 'Mot de passe incorrect.'; }
   return j;
 }
 
@@ -38,7 +39,7 @@ function deconnecter() {
 async function charger() {
   const j = await api({ action: 'liste', tout: $('#tout').checked });
   if (!j.ok) {
-    if (j.error === 'non-configure') { deconnecter(); $('#login-msg').textContent = 'Le mot de passe du kot n’est pas encore réglé dans Netlify.'; }
+    if (j.error === 'non-configure') { deconnecter(); $('#login-msg').textContent = 'Le mot de passe du kot n’est pas encore réglé dans Cloudflare.'; }
     else if (j.error !== 'mot-de-passe') msg('Chargement impossible, réessaie.', false);
     return false;
   }

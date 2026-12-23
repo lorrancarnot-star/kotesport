@@ -7,7 +7,7 @@
 window.KOT = {
 
   // Adresse officielle du site (l'ancienne adresse GitHub Pages renvoie ici)
-  siteUrl: "https://kotesport.netlify.app/",
+  siteUrl: "https://kotesport.pages.dev/",
 
   // Où le site enregistre les réservations (ne pas changer)
   apiUrl: "/api",
@@ -37,7 +37,7 @@ window.KOT = {
   cautionInfo: "Prêt gratuit. La caution est à laisser au moment du retrait et t'est rendue quand tu ramènes le matériel en bon état.",
 
   // Catalogue utilisé seulement quand on ouvre index.html directement sur l'ordinateur (mode démo).
-  // Le vrai catalogue se modifie dans l'Espace kot : https://kotesport.netlify.app/admin.html
+  // Le vrai catalogue se modifie dans l'Espace kot : https://kotesport.pages.dev/admin.html
   // Icônes possibles : foot, volley, filet, pingpong, arc, basket, frisbee, badminton, autre
   catalogueDemo: [
     { id: "foot",     nom: "Ballon de foot",    categorie: "Ballons",   description: "Taille 5, pour jouer sur herbe ou sur synthétique.", qty: 4, caution: 10, icone: "foot" },
