@@ -1,66 +1,47 @@
 # Site du kotésport : prêt de matériel
 
-Un site d'une page : accueil, présentation du kot, catalogue avec les disponibilités des 14 prochains jours, et formulaire de réservation (matériel, jour et heure de retrait, durée, coordonnées, caution).
+**Site en ligne : https://kotesport.netlify.app**
+**Espace kot (membres) : https://kotesport.netlify.app/admin.html**
 
-## Les fichiers
+Un site d'une page : accueil, présentation du kot, catalogue avec les disponibilités des 14 prochains jours, et formulaire de réservation (matériel, jour et heure de retrait, durée, coordonnées, caution). Hébergé gratuitement sur Netlify, qui enregistre aussi les réservations : pas besoin de Google Sheet.
 
-| Fichier | À quoi il sert |
-|---|---|
-| `index.html` | Les textes du site (titre, présentation, étapes) |
-| `config.js` | **Les réglages** : lieu, horaires, contact, jours et heures de retrait, durées, adresse du Google Sheet |
-| `style.css` | Les couleurs et la mise en page (le rouge principal est `--hero`, en haut du fichier) |
-| `app.js` | Le fonctionnement du site, pas besoin d'y toucher |
-| `apps-script/Code.gs` | Le petit programme à coller dans le Google Sheet |
+## Gérer le kot au quotidien : l'Espace kot
 
-## Comment le site marche
+Ouvre https://kotesport.netlify.app/admin.html et entre le mot de passe du kot.
 
-- **Sans Google Sheet (mode démo)** : le site fonctionne, mais chaque réservation reste dans le navigateur de la personne. Un bandeau jaune le signale.
-- **Avec le Google Sheet** : le catalogue vient de l'onglet `Catalogue`, chaque réservation arrive comme une ligne dans l'onglet `Réservations`, et tout le monde voit ce qui est déjà pris. Deux personnes ne peuvent pas réserver le même objet aux mêmes dates : le script vérifie avant d'enregistrer.
-
-Le site public ne montre jamais les noms ni les contacts : seulement les dates et le matériel réservé.
-
-## Brancher le Google Sheet (environ 5 minutes)
-
-1. Crée un nouveau Google Sheet (par exemple « Kotésport réservations »).
-2. Menu **Extensions > Apps Script**. Efface le code présent et colle tout le contenu de `apps-script/Code.gs`.
-3. En haut du code, dans `REGLAGES`, mets l'adresse e-mail du kot dans `emailKot` si tu veux un mail à chaque réservation, et l'adresse dans `lieuRetrait`. Enregistre (icône disquette).
-4. Dans la liste des fonctions en haut, choisis **installer**, clique sur **Exécuter** et accepte les autorisations (Google affiche un avertissement « application non validée » : clique sur *Paramètres avancés* puis *Accéder au projet*). Les onglets `Catalogue` et `Réservations` apparaissent dans le Sheet.
-5. **Déployer > Nouveau déploiement** > roue dentée > **Application Web**.
-   - Exécuter en tant que : **Moi**
-   - Qui a accès : **Tout le monde**
-   - Clique sur **Déployer** et copie l'**URL de l'application Web** (elle finit par `/exec`).
-6. Ouvre `config.js` et colle cette URL entre les guillemets de `scriptUrl: ""`.
-
-Si tu modifies plus tard le code du script : **Déployer > Gérer les déploiements >** crayon **> Version : Nouvelle version > Déployer**. L'URL reste la même.
-
-## Gérer le kot au quotidien (dans le Google Sheet)
-
-**Le catalogue** (onglet `Catalogue`) : une ligne par objet.
-
-| Colonne | Exemple | Remarque |
-|---|---|---|
-| ID | `foot` | Un mot court, sans espace, unique |
-| Nom | Ballon de foot | Affiché sur le site |
-| Catégorie | Ballons | Sert aux filtres du catalogue |
-| Description | Taille 5… | Une phrase |
-| Quantité | 4 | Nombre d'exemplaires prêtables |
-| Caution (€) | 10 | Par exemplaire |
-| Icône | foot | `foot`, `volley`, `filet`, `pingpong`, `arc`, `basket`, `frisbee`, `badminton` ou `autre` |
-| Actif | oui | Mets `non` pour cacher un objet sans le supprimer |
-
-**Les réservations** (onglet `Réservations`) : change la colonne **Statut**.
+**Onglet Réservations** : chaque réservation avec le nom, l'e-mail, le GSM, le matériel, la caution et un code (`KS-XXXX`) que la personne te montre au retrait.
 
 - `À retirer` : réservé, pas encore venu le chercher
 - `Retiré` : le matériel est sorti (pense à prendre la caution)
-- `Rendu` : le matériel est revenu, il redevient libre tout de suite
+- `Rendu` : le matériel est revenu, il redevient libre tout de suite sur le site
 - `Annulé` : la réservation ne compte plus
 
-Pour prolonger un prêt, change la date dans **Retour le**. Pour ajouter une réservation à la main, remplis une ligne avec la colonne **Matériel** écrite comme `2 × Ballon de foot + 1 × Filet de volley`.
+Pour prolonger un prêt, change la date **Retour prévu**. Tout est enregistré dès que tu changes un champ.
 
-## Mettre le site en ligne gratuitement (GitHub Pages)
+**Onglet Catalogue** : ajoute, modifie ou cache des objets (nom, catégorie, description, quantité, caution, icône), puis clique sur **Enregistrer le catalogue**. Le site public se met à jour tout de suite.
 
-1. Crée un dépôt sur GitHub et envoie-y tous les fichiers (sauf le dossier `apps-script`, facultatif).
-2. Dans le dépôt : **Settings > Pages > Source : Deploy from a branch**, branche `main`, dossier `/ (root)`.
-3. Après une minute, le site est en ligne à l'adresse `https://<ton-pseudo>.github.io/<nom-du-depot>/`.
+Icônes possibles : `foot`, `volley`, `filet`, `pingpong`, `arc`, `basket`, `frisbee`, `badminton`, `autre`.
 
-Pour modifier un texte plus tard, ouvre le fichier sur GitHub, clique sur le crayon, modifie et valide : le site se met à jour tout seul en une minute.
+**Changer le mot de passe** : sur https://app.netlify.com/projects/kotesport, va dans *Project configuration > Environment variables*, modifie `ADMIN_PASSWORD`, puis relance une publication (*Deploys > Trigger deploy*).
+
+## Modifier les textes du site
+
+| Fichier | À quoi il sert |
+|---|---|
+| `config.js` | **Les réglages** : lieu, horaires, contact, jours et heures de retrait, durées proposées |
+| `index.html` | Les textes du site (titre, présentation, étapes) |
+| `style.css` | Les couleurs (le rouge principal est `--hero`, en haut du fichier) |
+| `app.js`, `admin.html`, `admin.js` | Le fonctionnement du site et de l'Espace kot |
+| `netlify/` | La partie serveur qui enregistre les réservations |
+
+Après une modification, il faut republier le site sur Netlify. Le plus simple : demande-le à Claude.
+
+L'ancienne adresse GitHub Pages renvoie automatiquement vers le site Netlify.
+
+## Comment ça marche (technique)
+
+- `netlify/functions/etat.mts` : `GET /api/etat`, catalogue et périodes réservées, sans noms ni contacts.
+- `netlify/functions/reserver.mts` : `POST /api/reserver`, vérifie les disponibilités et enregistre la réservation. Si deux personnes réservent le dernier objet au même moment, la première garde sa place.
+- `netlify/functions/admin.mts` : `POST /api/admin`, protégé par `ADMIN_PASSWORD`.
+- Les données sont stockées dans Netlify Blobs (magasin `kotesport`, région Europe `eu-central-1`).
+- Ouvrir `index.html` directement sur l'ordinateur lance un mode démo, avec le catalogue d'exemple de `config.js`.

@@ -6,10 +6,11 @@
 
 window.KOT = {
 
-  // Adresse de ton Apps Script (voir README.md, étape « Brancher le Google Sheet »).
-  // Tant que c'est vide, le site tourne en MODE DÉMO : les réservations
-  // restent dans le navigateur de la personne et le catalogue vient d'en bas.
-  scriptUrl: "",
+  // Adresse officielle du site (l'ancienne adresse GitHub Pages renvoie ici)
+  siteUrl: "https://kotesport.netlify.app/",
+
+  // Où le site enregistre les réservations (ne pas changer)
+  apiUrl: "/api",
 
   // Infos pratiques affichées sur le site
   lieuRetrait: "Au kot (adresse à compléter)",
@@ -35,8 +36,8 @@ window.KOT = {
   // Phrase sur la caution, affichée dans le formulaire
   cautionInfo: "Prêt gratuit. La caution est à laisser au moment du retrait et t'est rendue quand tu ramènes le matériel en bon état.",
 
-  // Catalogue utilisé en mode démo uniquement.
-  // Une fois le Google Sheet branché, le catalogue se modifie dans l'onglet « Catalogue » du Sheet.
+  // Catalogue utilisé seulement quand on ouvre index.html directement sur l'ordinateur (mode démo).
+  // Le vrai catalogue se modifie dans l'Espace kot : https://kotesport.netlify.app/admin.html
   // Icônes possibles : foot, volley, filet, pingpong, arc, basket, frisbee, badminton, autre
   catalogueDemo: [
     { id: "foot",     nom: "Ballon de foot",    categorie: "Ballons",   description: "Taille 5, pour jouer sur herbe ou sur synthétique.", qty: 4, caution: 10, icone: "foot" },

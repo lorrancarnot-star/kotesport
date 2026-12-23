@@ -24,7 +24,11 @@ const store = {
 const durees = Array.isArray(C.durees) && C.durees.length ? C.durees : [{ jours: 0, label: 'Même jour' }, { jours: 1, label: '1 jour' }, { jours: 2, label: '2 jours' }, { jours: 3, label: '3 jours' }, { jours: 7, label: '1 semaine' }];
 const creneaux = Array.isArray(C.creneaux) && C.creneaux.length ? C.creneaux : ['18:00', '18:30', '19:00', '19:30', '20:00'];
 const joursRetrait = Array.isArray(C.joursRetrait) && C.joursRetrait.length ? C.joursRetrait : [0, 1, 2, 3, 4, 5, 6];
-const demo = !C.scriptUrl;
+// L'ancienne adresse GitHub Pages renvoie vers le vrai site (Netlify)
+if (C.siteUrl && location.hostname.endsWith('github.io')) location.replace(C.siteUrl + location.hash);
+const API = C.apiUrl || '/api';
+// Mode démo : fichier ouvert sur l'ordinateur, ou demandé dans config.js
+const demo = C.demo === true || location.protocol === 'file:';
 document.body.classList.toggle('demo', demo);
 
 let cat = [], resas = [], etat = 'loading', filtre = 'Tout', recherche = '';
@@ -93,7 +97,7 @@ async function load() {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 12000);
   try {
-    const rep = await fetch(C.scriptUrl, { signal: ctl.signal });
+    const rep = await fetch(API + '/etat', { signal: ctl.signal, cache: 'no-store' });
     const j = await rep.json();
     if (!j.ok) throw new Error(j.error || 'erreur');
     cat = (j.catalogue || []).map(norm).filter(i => i.id);
@@ -298,12 +302,14 @@ async function envoyer(e) {
       saved.push({ statut: 'À retirer', debut: f.date, fin: iso(add(parse(f.date), f.jours)), items, code: res.code });
       store.set('ks-demo-resas', saved);
     } else {
-      const rep = await fetch(C.scriptUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
-      res = await rep.json();
+      const rep = await fetch(API + '/reserver', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      res = rep.status === 429 ? { ok: false, error: 'limite' } : await rep.json();
     }
     if (res.ok) {
-      succes(res.code, body, res.mail);
+      succes(res.code, body);
       load();
+    } else if (res.error === 'limite') {
+      err.textContent = 'Trop de tentatives d’un coup. Attends une minute puis réessaie.';
     } else if (res.error === 'indisponible') {
       const m = (res.manque || []).map(x => `${x.nom} (${x.libre} libre${x.libre > 1 ? 's' : ''})`).join(', ');
       err.textContent = 'Quelqu’un vient de réserver avant toi : ' + (m || 'un objet n’est plus disponible') + '. Les disponibilités ont été mises à jour.';
@@ -319,7 +325,7 @@ async function envoyer(e) {
   }
 }
 
-function succes(c, b, mail) {
+function succes(c, b) {
   const d = parse(b.date), r = add(d, b.jours);
   const lignes = b.items.map(x => { const it = byId(x.id); return `<li>${x.qty} × ${esc(it ? it.nom : x.id)}</li>`; }).join('');
   const total = totalCaution();
@@ -335,7 +341,7 @@ function succes(c, b, mail) {
       <div><dt>Caution à prévoir</dt><dd>${eur(total)}</dd></div>
       <div><dt>Où</dt><dd>${esc(C.lieuRetrait || 'Au kot')}</dd></div>
     </dl>
-    <p>${demo ? 'Mode démo : cette réservation est gardée seulement dans ton navigateur.' : 'Montre ce code au kot au moment du retrait.' + (mail ? ' Tu vas aussi recevoir un récapitulatif par e-mail.' : '')}</p>
+    <p>${demo ? 'Mode démo : cette réservation est gardée seulement dans ton navigateur.' : 'Note bien ce code (fais une capture d’écran) et montre-le au kot au moment du retrait.'}</p>
     <button type="button" class="btn" data-act="new">Faire une autre réservation</button>`;
   box.focus();
   box.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
