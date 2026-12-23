@@ -25,10 +25,11 @@ const durees = Array.isArray(C.durees) && C.durees.length ? C.durees : [{ jours:
 const creneaux = Array.isArray(C.creneaux) && C.creneaux.length ? C.creneaux : ['18:00', '18:30', '19:00', '19:30', '20:00'];
 const joursRetrait = Array.isArray(C.joursRetrait) && C.joursRetrait.length ? C.joursRetrait : [0, 1, 2, 3, 4, 5, 6];
 // L'ancienne adresse GitHub Pages renvoie vers le vrai site (Netlify)
-if (C.siteUrl && location.hostname.endsWith('github.io')) location.replace(C.siteUrl + location.hash);
+const surGithub = location.hostname.endsWith('github.io');
+if (C.siteUrl && surGithub) location.replace(C.siteUrl + location.hash);
 const API = C.apiUrl || '/api';
-// Mode démo : fichier ouvert sur l'ordinateur, ou demandé dans config.js
-const demo = C.demo === true || location.protocol === 'file:';
+// Mode démo : fichier ouvert sur l'ordinateur, page GitHub Pages, ou demandé dans config.js
+const demo = C.demo === true || location.protocol === 'file:' || surGithub;
 document.body.classList.toggle('demo', demo);
 
 let cat = [], resas = [], etat = 'loading', filtre = 'Tout', recherche = '';

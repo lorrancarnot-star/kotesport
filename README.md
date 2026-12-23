@@ -1,13 +1,15 @@
 # Site du kotésport : prêt de matériel
 
-**Site en ligne : https://kotesport.netlify.app**
-**Espace kot (membres) : https://kotesport.netlify.app/admin.html**
+Un site d'une page : accueil, présentation du kot, catalogue avec les disponibilités des 14 prochains jours, et formulaire de réservation (matériel, jour et heure de retrait, durée, coordonnées, caution). Hébergé gratuitement sur **Cloudflare Pages**, qui enregistre aussi les réservations dans une base de données D1 : pas besoin de Google Sheet.
 
-Un site d'une page : accueil, présentation du kot, catalogue avec les disponibilités des 14 prochains jours, et formulaire de réservation (matériel, jour et heure de retrait, durée, coordonnées, caution). Hébergé gratuitement sur Netlify, qui enregistre aussi les réservations : pas besoin de Google Sheet.
+- Site : https://kotesport.pages.dev (mise en ligne en cours)
+- Espace kot (membres) : https://kotesport.pages.dev/admin.html
+
+En attendant, l'ancienne adresse GitHub Pages affiche le site en mode démo.
 
 ## Gérer le kot au quotidien : l'Espace kot
 
-Ouvre https://kotesport.netlify.app/admin.html et entre le mot de passe du kot.
+Ouvre l'Espace kot et entre le mot de passe du kot.
 
 **Onglet Réservations** : chaque réservation avec le nom, l'e-mail, le GSM, le matériel, la caution et un code (`KS-XXXX`) que la personne te montre au retrait.
 
@@ -22,7 +24,7 @@ Pour prolonger un prêt, change la date **Retour prévu**. Tout est enregistré 
 
 Icônes possibles : `foot`, `volley`, `filet`, `pingpong`, `arc`, `basket`, `frisbee`, `badminton`, `autre`.
 
-**Changer le mot de passe** : sur https://app.netlify.com/projects/kotesport, va dans *Project configuration > Environment variables*, modifie `ADMIN_PASSWORD`, puis relance une publication (*Deploys > Trigger deploy*).
+**Changer le mot de passe** : dans le tableau de bord Cloudflare, *Workers & Pages > kotesport > Settings > Variables and Secrets*, modifie `ADMIN_PASSWORD`, puis relance une publication.
 
 ## Modifier les textes du site
 
@@ -32,16 +34,14 @@ Icônes possibles : `foot`, `volley`, `filet`, `pingpong`, `arc`, `basket`, `fri
 | `index.html` | Les textes du site (titre, présentation, étapes) |
 | `style.css` | Les couleurs (le rouge principal est `--hero`, en haut du fichier) |
 | `app.js`, `admin.html`, `admin.js` | Le fonctionnement du site et de l'Espace kot |
-| `netlify/` | La partie serveur qui enregistre les réservations |
-
-Après une modification, il faut republier le site sur Netlify. Le plus simple : demande-le à Claude.
-
-L'ancienne adresse GitHub Pages renvoie automatiquement vers le site Netlify.
+| `functions/`, `lib/` | La partie serveur qui enregistre les réservations |
 
 ## Comment ça marche (technique)
 
-- `netlify/functions/etat.mts` : `GET /api/etat`, catalogue et périodes réservées, sans noms ni contacts.
-- `netlify/functions/reserver.mts` : `POST /api/reserver`, vérifie les disponibilités et enregistre la réservation. Si deux personnes réservent le dernier objet au même moment, la première garde sa place.
-- `netlify/functions/admin.mts` : `POST /api/admin`, protégé par `ADMIN_PASSWORD`.
-- Les données sont stockées dans Netlify Blobs (magasin `kotesport`, région Europe `eu-central-1`).
+- `functions/api/etat.js` : `GET /api/etat`, catalogue et périodes réservées, sans noms ni contacts.
+- `functions/api/reserver.js` : `POST /api/reserver`, vérifie les disponibilités et enregistre la réservation. Si deux personnes réservent le dernier objet au même moment, la première garde sa place.
+- `functions/api/admin.js` : `POST /api/admin`, protégé par le secret `ADMIN_PASSWORD`.
+- `lib/core.mjs` : les règles de réservation. `lib/d1store.mjs` : le stockage dans D1 (table `kv` créée automatiquement).
+- `wrangler.toml` : réglages Cloudflare (base D1 liée sous le nom `DB`).
+- Publication : `node scripts/build.mjs` copie le site dans `public/`, puis `npx wrangler pages deploy`.
 - Ouvrir `index.html` directement sur l'ordinateur lance un mode démo, avec le catalogue d'exemple de `config.js`.

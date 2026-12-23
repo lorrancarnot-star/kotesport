@@ -6,8 +6,9 @@
 
 window.KOT = {
 
-  // Adresse officielle du site (l'ancienne adresse GitHub Pages renvoie ici)
-  siteUrl: "https://kotesport.pages.dev/",
+  // Adresse officielle du site : quand elle est remplie, l'ancienne adresse GitHub Pages renvoie ici.
+  // Laissée vide tant que le site Cloudflare n'est pas en ligne.
+  siteUrl: "",
 
   // Où le site enregistre les réservations (ne pas changer)
   apiUrl: "/api",
